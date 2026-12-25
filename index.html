@@ -3,201 +3,421 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — The Tech Espresso</title>
+  <title>Privacy Policy — The Tech Espresso | KRS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --text: #1c1917;
-      --muted: #57534e;
-      --accent: #7c2d12;
-      --border: #e7e5e4;
+      --bg: #070b12;
+      --surface: #0e1522;
+      --surface-2: #141e30;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #00d4ff;
+      --accent-warm: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(0, 212, 255, 0.35);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      padding: 2rem 1rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.65;
       color: var(--text);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 80% 0%, rgba(0, 212, 255, 0.12), transparent 42%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: auto, 36px 36px, 36px 36px;
     }
 
-    main {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.25rem;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.9rem;
-      line-height: 1.25;
-      color: var(--accent);
-    }
-
-    .meta {
-      margin: 0 0 1.75rem;
-      padding-bottom: 1.25rem;
+    /* Top Navigation (mirrors KRS nav structure) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 18, 0.88);
       border-bottom: 1px solid var(--border);
-      color: var(--muted);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Chakra Petch", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       font-size: 0.95rem;
     }
 
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(245, 158, 11, 0.18));
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 880px;
+      margin: 2.25rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 2.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: "Chakra Petch", sans-serif;
+      font-size: 2.1rem;
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
     .meta p {
-      margin: 0.25rem 0;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .meta strong {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-warm);
+      margin-bottom: 0.15rem;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .toc a {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .toc a:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
     }
 
     h2 {
-      margin: 1.75rem 0 0.6rem;
-      font-size: 1.2rem;
-      color: var(--text);
+      margin: 2rem 0 0.65rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--accent);
+      font-family: "Chakra Petch", sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: #ffffff;
     }
 
     p {
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.9rem;
+      color: var(--text);
     }
 
-    ul {
-      margin: 0 0 1rem;
+    ul,
+    ol {
+      margin: 0 0 1.1rem;
       padding-left: 1.35rem;
+      color: var(--muted);
     }
 
     li {
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    li strong {
+      color: var(--text);
     }
 
     a {
       color: var(--accent);
       text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-warm);
+    }
+
+    #delete-data {
+      margin-top: 2.25rem;
+      padding: 1.25rem 1.35rem;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    #delete-data h2 {
+      margin-top: 0;
+      border-left-color: var(--accent-warm);
     }
 
     footer {
       margin-top: 2.25rem;
-      padding-top: 1rem;
+      padding-top: 1.15rem;
       border-top: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
-    @media (max-width: 600px) {
-      main {
-        padding: 1.4rem;
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 1.35rem;
       }
 
       h1 {
-        font-size: 1.55rem;
+        font-size: 1.6rem;
       }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Privacy Policy for The Tech Espresso</h1>
-
-    <div class="meta">
-      <p><strong>Effective Date:</strong> December 21, 2026</p>
-      <p><strong>Developer:</strong> T</p>
-      <p><strong>Organization:</strong> KRS App Dev</p>
-      <p><strong>Contact:</strong> <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a></p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://krs.kiit.ac.in/">
+        <span class="brand-mark">KRS</span>
+        <span>KIIT Robotics Society</span>
+      </a>
+      <nav class="nav-links" aria-label="Site navigation">
+        <a href="https://krs.kiit.ac.in/">Home</a>
+        <a href="https://krs.kiit.ac.in/events">Events</a>
+        <a href="https://krs.kiit.ac.in/kiitfest">KIITFest</a>
+        <a href="#top" aria-current="page">Privacy Policy</a>
+        <a href="#delete-data">Data Deletion</a>
+      </nav>
     </div>
+  </header>
 
-    <p>
-      <strong>The Tech Espresso</strong> ("we," "our," or "us") is a news and reading application developed by
-      <strong>T</strong> under <strong>KRS App Dev</strong>. This Privacy Policy explains what information The Tech
-      Espresso collects, how it is used, and the choices available to you.
-    </p>
+  <main id="top">
+    <article class="sheet">
+      <div class="eyebrow">App Policy &middot; KRS App Dev</div>
+      <h1>Privacy Policy for The Tech Espresso</h1>
 
-    <h2>1. Information We Collect</h2>
-    <ul>
-      <li>
-        <strong>Account &amp; Authentication Data (if sign-in is enabled):</strong> Email address, user identifier, and
-        session tokens managed through Supabase authentication so you can access your account across sessions.
-      </li>
-      <li>
-        <strong>Bookmarks &amp; Reading Preferences:</strong> Articles you save or bookmark, local cache state, and search
-        or section interactions used to provide core app features.
-      </li>
-      <li>
-        <strong>Push Notification Identifiers:</strong> Firebase Cloud Messaging (FCM) device tokens and delivery
-        metadata used to send news alerts and open relevant stories.
-      </li>
-      <li>
-        <strong>Diagnostics &amp; Network Metadata:</strong> Basic technical information (such as app version, OS/device
-        type, error logs, or IP-based routing during API requests) needed to keep the app reliable and secure.
-      </li>
-    </ul>
+      <div class="meta">
+        <p><strong>Effective Date</strong>December 21, 2026</p>
+        <p><strong>Developer</strong>T</p>
+        <p><strong>Organization</strong>KRS App Dev</p>
+        <p><strong>Contact</strong><a href="mailto:appdev.krs@gmail.com">appdev.krs@gmail.com</a></p>
+      </div>
 
-    <h2>2. How We Use Information</h2>
-    <ul>
-      <li>Authenticate users and sync bookmarks or preferences.</li>
-      <li>Deliver requested push notifications and deep-link you to articles.</li>
-      <li>Maintain app stability, troubleshoot crashes, and prevent abuse.</li>
-      <li>Respond to support requests and comply with legal obligations.</li>
-    </ul>
+      <nav class="toc" aria-label="Policy sections">
+        <a href="#sec-1">1. Information We Collect</a>
+        <a href="#sec-2">2. How We Use Information</a>
+        <a href="#sec-3">3. Third-Party Services</a>
+        <a href="#sec-4">4. Security &amp; Retention</a>
+        <a href="#sec-5">5. Rights &amp; Deletion</a>
+        <a href="#sec-6">6. Children's Privacy</a>
+        <a href="#sec-7">7. Changes</a>
+        <a href="#delete-data">Account Deletion</a>
+      </nav>
 
-    <h2>3. Third-Party Services</h2>
-    <p>The Tech Espresso relies on third-party infrastructure to operate:</p>
-    <ul>
-      <li><strong>Supabase:</strong> Backend database, authentication, and storage services.</li>
-      <li><strong>Google / Firebase (FCM):</strong> Push notification delivery and related Android platform services.</li>
-    </ul>
-    <p>
-      These providers process data according to their own privacy terms and security controls. We do not sell your
-      personal information for cross-context behavioral advertising.
-    </p>
+      <p>
+        <strong>The Tech Espresso</strong> ("we," "our," or "us") is a news and reading application developed by
+        <strong>T</strong> under <strong>KRS App Dev</strong>. This Privacy Policy explains what information The Tech
+        Espresso collects, how it is used, and the choices available to you.
+      </p>
 
-    <h2>4. Data Security &amp; Retention</h2>
-    <ul>
-      <li>Data in transit between the app and backend services is encrypted using HTTPS/TLS.</li>
-      <li>
-        Bookmarks and account records are retained while your account or local storage remains active, unless deletion
-        is requested.
-      </li>
-    </ul>
+      <h2 id="sec-1">1. Information We Collect</h2>
+      <ul>
+        <li>
+          <strong>Account &amp; Authentication Data (if sign-in is enabled):</strong> Email address, user identifier, and
+          session tokens managed through Supabase authentication so you can access your account across sessions.
+        </li>
+        <li>
+          <strong>Bookmarks &amp; Reading Preferences:</strong> Articles you save or bookmark, local cache state, and search
+          or section interactions used to provide core app features.
+        </li>
+        <li>
+          <strong>Push Notification Identifiers:</strong> Firebase Cloud Messaging (FCM) device tokens and delivery
+          metadata used to send news alerts and open relevant stories.
+        </li>
+        <li>
+          <strong>Diagnostics &amp; Network Metadata:</strong> Basic technical information (such as app version, OS/device
+          type, error logs, or IP-based routing during API requests) needed to keep the app reliable and secure.
+        </li>
+      </ul>
 
-    <h2>5. Your Rights &amp; Data Deletion</h2>
-    <ul>
-      <li>You can clear locally cached articles or remove individual bookmarks inside the app (where supported).</li>
-      <li>
-        To request account or synced-data deletion, contact us at
-        <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a> with the email address or identifier
-        associated with your account.
-      </li>
-    </ul>
+      <h2 id="sec-2">2. How We Use Information</h2>
+      <ul>
+        <li>Authenticate users and sync bookmarks or preferences.</li>
+        <li>Deliver requested push notifications and deep-link you to articles.</li>
+        <li>Maintain app stability, troubleshoot crashes, and prevent abuse.</li>
+        <li>Respond to support requests and comply with legal obligations.</li>
+      </ul>
 
-    <h2>6. Children's Privacy</h2>
-    <p>
-      The Tech Espresso is not directed to children under the age required by applicable local law to consent to data
-      processing without parental permission. If you believe a child has provided personal data, contact us at
-      <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a> so we can remove it.
-    </p>
+      <h2 id="sec-3">3. Third-Party Services</h2>
+      <p>The Tech Espresso relies on third-party infrastructure to operate:</p>
+      <ul>
+        <li><strong>Supabase:</strong> Backend database, authentication, and storage services.</li>
+        <li><strong>Google / Firebase (FCM):</strong> Push notification delivery and related Android platform services.</li>
+      </ul>
+      <p>
+        These providers process data according to their own privacy terms and security controls. We do not sell your
+        personal information for cross-context behavioral advertising.
+      </p>
 
-    <h2>7. Changes to This Policy</h2>
-    <p>
-      We may update this policy as features or legal requirements change. Updates will be posted at the same URL with a
-      revised effective date.
-    </p>
-   <section id="delete-data">
-  <h2>Account &amp; Data Deletion</h2>
-  <p>You can delete your account and associated data in either of these ways:</p>
-  <ol>
-    <li><strong>In the app:</strong> Open your profile or settings screen and select <strong>Delete account</strong>.</li>
-    <li><strong>By email:</strong> Email <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a> with the subject <strong>Delete Account - The Tech Espresso</strong> and include the email address tied to your account.</li>
-  </ol>
-  <p>Deleting an account removes authentication records and synced user data such as bookmarks and preferences within a reasonable processing window, except where retention is legally required.</p>
-</section>
-    <footer>
-      &copy; 2026 KRS App Dev (Developer: T). All rights reserved.
-    </footer>
+      <h2 id="sec-4">4. Data Security &amp; Retention</h2>
+      <ul>
+        <li>Data in transit between the app and backend services is encrypted using HTTPS/TLS.</li>
+        <li>
+          Bookmarks and account records are retained while your account or local storage remains active, unless deletion
+          is requested.
+        </li>
+      </ul>
+
+      <h2 id="sec-5">5. Your Rights &amp; Data Deletion</h2>
+      <ul>
+        <li>You can clear locally cached articles or remove individual bookmarks inside the app (where supported).</li>
+        <li>
+          To request account or synced-data deletion, contact us at
+          <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a> with the email address or identifier
+          associated with your account.
+        </li>
+      </ul>
+
+      <h2 id="sec-6">6. Children's Privacy</h2>
+      <p>
+        The Tech Espresso is not directed to children under the age required by applicable local law to consent to data
+        processing without parental permission. If you believe a child has provided personal data, contact us at
+        <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a> so we can remove it.
+      </p>
+
+      <h2 id="sec-7">7. Changes to This Policy</h2>
+      <p>
+        We may update this policy as features or legal requirements change. Updates will be posted at the same URL with a
+        revised effective date.
+      </p>
+
+      <section id="delete-data">
+        <h2>Account &amp; Data Deletion</h2>
+        <p>You can delete your account and associated data in either of these ways:</p>
+        <ol>
+          <li><strong>In the app:</strong> Open your profile or settings screen and select <strong>Delete account</strong>.</li>
+          <li>
+            <strong>By email:</strong> Email <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a>
+            with the subject <strong>Delete Account - The Tech Espresso</strong> and include the email address tied to
+            your account.
+          </li>
+        </ol>
+        <p>
+          Deleting an account removes authentication records and synced user data such as bookmarks and preferences
+          within a reasonable processing window, except where retention is legally required.
+        </p>
+      </section>
+
+      <footer>
+        <span>&copy; 2026 KRS App Dev (Developer: T). All rights reserved.</span>
+        <span>KIIT Robotics Society</span>
+      </footer>
+    </article>
   </main>
 </body>
 </html>
