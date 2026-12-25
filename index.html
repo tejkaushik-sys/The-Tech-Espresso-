@@ -240,6 +240,51 @@
       color: var(--accent-warm);
     }
 
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 2.25rem 0 0;
+    }
+
+    .info-card {
+      padding: 1.25rem 1.35rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .info-card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.15rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-list li {
+      margin-bottom: 0.65rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-list span {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-warm);
+      margin-bottom: 0.12rem;
+    }
+
     #delete-data {
       margin-top: 2.25rem;
       padding: 1.25rem 1.35rem;
@@ -286,8 +331,8 @@
       </a>
       <nav class="nav-links" aria-label="Policy navigation">
         <a href="#top" aria-current="page">Privacy Policy</a>
-        <a href="#sec-1">Data Collected</a>
-        <a href="#sec-5">Your Rights</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
         <a href="#delete-data">Data Deletion</a>
       </nav>
     </div>
@@ -313,6 +358,8 @@
         <a href="#sec-5">5. Rights &amp; Deletion</a>
         <a href="#sec-6">6. Children's Privacy</a>
         <a href="#sec-7">7. Changes</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
         <a href="#delete-data">Account Deletion</a>
       </nav>
 
@@ -392,6 +439,34 @@
         We may update this policy as features or legal requirements change. Updates will be posted at the same URL with a
         revised effective date.
       </p>
+
+      <div class="info-grid">
+        <section id="about" class="info-card">
+          <h2>About</h2>
+          <p>
+            <strong>The Tech Espresso</strong> is a concise technology and reading app built by <strong>T</strong> under
+            <strong>KRS App Dev</strong>, focused on fast article delivery, bookmarks, and optional alerts.
+          </p>
+        </section>
+
+        <section id="contact" class="info-card">
+          <h2>Contact</h2>
+          <ul class="contact-list">
+            <li>
+              <span>General &amp; Developer Support</span>
+              <a href="mailto:appdev.krs@gmail.com">appdev.krs@gmail.com</a>
+            </li>
+            <li>
+              <span>Privacy &amp; Deletion Requests</span>
+              <a href="mailto:techworldandyou0@gmail.com">techworldandyou0@gmail.com</a>
+            </li>
+            <li>
+              <span>Entity</span>
+              KRS App Dev (Developer: T)
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <section id="delete-data">
         <h2>Account &amp; Data Deletion</h2>
